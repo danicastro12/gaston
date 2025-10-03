@@ -3,7 +3,7 @@ import { firestore } from "../firebase/firebase"
 import { doc, getDoc } from "firebase/firestore"
 import { FirestoreInterface } from "./useFetchSpents"
 
-export const useGetBalance = (uid: string) => {
+export const useFetchMoney = (uid: string) => {
   const [money, setMoney] = useState<number>(0)
   const [bills, setBills] = useState<number>(0)
 
@@ -11,7 +11,6 @@ export const useGetBalance = (uid: string) => {
     if (!uid) {
       return () => {}
     }
-
     const getBalance = async () => {
       const userDocRef = doc(firestore, "users", uid)
       const userDoc = await getDoc(userDocRef)

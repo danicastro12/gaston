@@ -14,6 +14,7 @@ export interface FirestoreInterface {
 
 export const useFetchSpents = () => {
   const [spents, setSpents] = useState<SpentInterface[]>([])
+  const [totalSpents, setTotalSpents] = useState<number>(0)
   const { user } = useAuthContext()
   useEffect(() => {
     if (!user) {
@@ -30,7 +31,7 @@ export const useFetchSpents = () => {
 
       data.spents.forEach((doc: FirestoreInterface) => {
         const date = doc.date.toDate()
-
+        setTotalSpents((prevState) => prevState + parseInt(doc.price))
         const dataObject = {
           name: doc.name,
           price: doc.price,
@@ -48,5 +49,5 @@ export const useFetchSpents = () => {
     }
   }, [user])
 
-  return { spents }
+  return { spents, totalSpents }
 }

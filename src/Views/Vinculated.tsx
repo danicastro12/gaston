@@ -4,9 +4,9 @@ import { doc, getDoc, updateDoc } from "firebase/firestore"
 import { firestore } from "../firebase/firebase"
 import { useAuthContext } from "../context/AuthContext"
 import { useForm } from "react-hook-form"
-import { Spent } from "../components/Spent/Spent"
+import { Spent } from "../components/Spent/Spent.tsx"
 import { Sidebar } from "../components/Sidebar/Sidebar"
-import { useGetBalance } from "../hooks/useGetBalance"
+import { useFetchMoney } from "../hooks/useGetBalance"
 
 export const Vinculated = () => {
   const [vinculatedId, setVinculatedId] = useState<string>("")
@@ -38,7 +38,7 @@ export const Vinculated = () => {
   }, [user])
 
   const { spents } = useFetchVinculatedSpents(vinculatedId)
-  const { money } = useGetBalance(vinculatedId)
+  const { money } = useFetchMoney(vinculatedId)
 
   const onSubmit = async (data: { id: string }) => {
     if (!user) {

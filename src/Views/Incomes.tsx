@@ -36,7 +36,7 @@ export const Incomes = () => {
     const date = new Date()
     const timeStamp = Timestamp.fromDate(date)
     await updateDoc(docRef, {
-      incomes: arrayUnion({ date: timeStamp, amount: data.amount }),
+      incomes: arrayUnion({ date: timeStamp, amount: parseInt(data.amount) }),
     })
     await updateDoc(docRef, {
       money: accountMoney + parseInt(data.amount),
